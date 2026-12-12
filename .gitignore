@@ -1,0 +1,34 @@
+# ---------- 构建产物 ----------
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.hprof
+
+# ---------- 本机配置 ----------
+local.properties
+*.iml
+.idea/
+
+# ---------- 模型权重（任何情况下都不要提交） ----------
+*.pth
+*.pt
+*.onnx
+*.tflite
+*.rknn
+models/
+
+# ---------- 签名材料 ----------
+*.jks
+*.keystore
+keystore.properties
+
+# ---------- 系统与日志 ----------
+.DS_Store
+Thumbs.db
+*.log

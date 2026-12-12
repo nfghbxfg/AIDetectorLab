@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aidetector.lab'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.aidetector.lab"
+        minSdk 26
+        targetSdk 34
+        // Bumped so the new APK installs as an upgrade (adb install -r) over 1.0.0;
+        // same applicationId + same signing key keep downloaded models and verification
+        // records intact across the update.
+        versionCode 5
+        versionName "1.4.0"
+
+        // The OpenBLAS build shipped by JavaCPP is a 64-bit ARM binary. Restricting the
+        // ABI keeps the APK small and avoids shipping a library the device cannot load.
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            // Signed with the local debug key so the produced APK is directly installable.
+            // Replace with your own keystore before publishing.
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        // Extract the .so files at install time. JavaCPP's Loader falls back to
+        // System.loadLibrary(), which needs the libraries on the normal loader path.
+        jniLibs {
+            useLegacyPackaging true
+        }
+        resources {
+            excludes += ['META-INF/native-image/**', 'META-INF/maven/**', 'META-INF/LICENSE*', 'META-INF/NOTICE*', '**/DebugProbesKt.bin']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.exifinterface:exifinterface:1.3.7'
+
+    // No model conversion: the app parses the official PyTorch .pth archives directly and
+    // runs the maths itself. OpenBLAS supplies the GEMM kernels on the device.
+    implementation 'org.bytedeco:javacpp:1.5.11'
+    implementation 'org.bytedeco:javacpp:1.5.11:android-arm64'
+    implementation 'org.bytedeco:openblas:0.3.28-1.5.11'
+    implementation 'org.bytedeco:openblas:0.3.28-1.5.11:android-arm64'
+}
