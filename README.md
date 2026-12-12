@@ -1,5 +1,7 @@
 # AIDetectorLab
 
+[English](README_EN.md) | 中文
+
 ![Android CI](https://github.com/nfghbxfg/AIDetectorLab/actions/workflows/android-ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform: Android arm64](https://img.shields.io/badge/platform-Android%20arm64-3ddc84.svg)
